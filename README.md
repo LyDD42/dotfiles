@@ -50,8 +50,15 @@ Files in `~` are copies, not symlinks. To change one:
 If you edited `~/.zshrc` directly instead, pull the change back in with
 `chezmoi re-add ~/.zshrc`. `chezmoi diff` shows what apply would change.
 
-## This host
+## chezmoi's own config
 
-The source lives at `~/D/Code/dotfiles` rather than chezmoi's default,
-set via `sourceDir` in `~/.config/chezmoi/chezmoi.toml`. That file is
-per-machine and is not in this repo.
+`~/.config/chezmoi/chezmoi.toml` is per-machine and deliberately not in this
+repo. A new host does not need `sourceDir` - `chezmoi init` clones to its own
+default location. The useful part to carry over is the merge editor:
+
+    [merge]
+        command = "nvim"
+        args = ["-d", "{{ .Destination }}", "{{ .Source }}", "{{ .Target }}"]
+
+On this machine the file also sets `sourceDir`, because the repo already
+lives at `~/D/Code/dotfiles` rather than chezmoi's default.
