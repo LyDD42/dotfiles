@@ -1,0 +1,34 @@
+# Things that aren't config files but are part of the setup.
+# Fedora packages everything else - see run_once_before_00-install-packages.sh
+
+# Nerd font. The only binary download: Fedora doesn't package nerd fonts,
+# and both the nvim config (have_nerd_font) and every glyph in the
+# oh-my-posh prompt depend on it.
+[".local/share/fonts/hack-nerd-font"]
+    type = "archive"
+    url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Hack.zip"
+    exact = true
+    refreshPeriod = "8760h"
+
+# zsh plugins, sourced by dot_zshrc. Pinned to release tags where upstream
+# publishes them; fzf-git.sh has no tags, so it tracks main.
+[".zsh/zsh-autosuggestions"]
+    type = "git-repo"
+    url = "https://github.com/zsh-users/zsh-autosuggestions.git"
+    refreshPeriod = "168h"
+    [".zsh/zsh-autosuggestions".clone]
+        args = ["--branch", "v0.7.1", "--depth", "1"]
+
+[".zsh/zsh-syntax-highlighting"]
+    type = "git-repo"
+    url = "https://github.com/zsh-users/zsh-syntax-highlighting.git"
+    refreshPeriod = "168h"
+    [".zsh/zsh-syntax-highlighting".clone]
+        args = ["--branch", "0.8.0", "--depth", "1"]
+
+[".zsh/fzf-git.sh"]
+    type = "git-repo"
+    url = "https://github.com/junegunn/fzf-git.sh.git"
+    refreshPeriod = "168h"
+    [".zsh/fzf-git.sh".clone]
+        args = ["--depth", "1"]
