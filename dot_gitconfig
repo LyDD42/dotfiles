@@ -3,7 +3,7 @@
 	email = theo.keanu@gmail.com
 
 [core]
-	editor = vi
+	editor = nvim
     pager = delta
 
 [delta]
