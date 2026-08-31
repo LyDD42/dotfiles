@@ -121,17 +121,33 @@ require("lazy").setup({
       end,
     },
     { -- Highlight, edit, and navigate code
+      -- The `main` branch is the current nvim-treesitter: no `configs` module,
+      -- no `ensure_installed`/`highlight`/`indent` options. Parsers are
+      -- installed by calling `install`, and highlighting and indentation are
+      -- turned on per buffer. See `:help nvim-treesitter`.
       'nvim-treesitter/nvim-treesitter',
+      branch = 'main',
+      lazy = false, -- upstream does not support lazy-loading
       build = ':TSUpdate',
-      main = 'nvim-treesitter.configs', -- Sets main module to use for opts
-      -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-      opts = {
-        ensure_installed = { 'bash', 'cpp', 'diff', 'html', 'lua', 'markdown', 'markdown_inline', 'python', 'vim', 'vimdoc', 'yaml' },
-        -- Autoinstall languages that are not installed
-        auto_install = true,
-        highlight = { enable = true, },
-        indent = { enable = true },
-      },
+      config = function()
+        require('nvim-treesitter').install {
+          'bash', 'cpp', 'diff', 'html', 'lua', 'markdown',
+          'markdown_inline', 'python', 'vim', 'vimdoc', 'yaml',
+        }
+
+        -- Replaces the old `highlight`/`indent` options: enable both for any
+        -- buffer whose filetype has a parser we can actually load.
+        vim.api.nvim_create_autocmd('FileType', {
+          desc = 'Start treesitter highlighting and indentation',
+          callback = function(ev)
+            local lang = vim.treesitter.language.get_lang(ev.match)
+            if lang and vim.treesitter.language.add(lang) then
+              vim.treesitter.start(ev.buf, lang)
+              vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
+          end,
+        })
+      end,
     },
     {
       'nvim-lualine/lualine.nvim',

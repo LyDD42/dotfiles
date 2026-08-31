@@ -8,7 +8,7 @@ Managed with [chezmoi](https://chezmoi.io).
 config resolves zsh's path when it is applied, so zsh must already exist.
 
     sudo dnf install -y \
-        zsh tmux neovim git \
+        zsh tmux neovim git gcc \
         fzf fd-find ripgrep bat git-delta eza \
         xclip nodejs uv chezmoi oh-my-posh
 
