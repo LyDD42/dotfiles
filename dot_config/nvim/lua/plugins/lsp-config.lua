@@ -39,7 +39,7 @@ return {
             -- Ignore all files for analysis to exclusively use Ruff for linting
             ignore = { '*' },
           },
-          pythonPath = vim.fn.expand("$HOME/.local/bin/python"),
+          pythonPath = vim.fn.exepath("python3"),
         },
       },
     })
