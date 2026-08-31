@@ -1,0 +1,15 @@
+#!/bin/sh
+# Load the gnome-terminal profile (font + colours). Re-runs whenever the
+# dump below changes.
+# dump hash: {{ include "terminal-profile.dconf" | sha256sum }}
+set -eu
+
+if ! command -v dconf >/dev/null 2>&1; then
+    echo "terminal-profile: no dconf on this host, skipping"
+    exit 0
+fi
+
+echo "terminal-profile: loading gnome-terminal settings"
+dconf load /org/gnome/terminal/ <<'DCONF_EOF'
+{{ include "terminal-profile.dconf" }}
+DCONF_EOF
