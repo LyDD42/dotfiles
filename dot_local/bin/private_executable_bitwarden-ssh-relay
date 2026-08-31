@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -eu
+
+SOCK="$HOME/.ssh/agent.sock"
+
+NPIPERELAY="$(find /mnt/c/Users/theok/AppData/Local/Microsoft/WinGet/Packages \
+    -path '*albertony.npiperelay*' \
+    -name npiperelay.exe \
+    -print -quit)"
+
+if [ -z "$NPIPERELAY" ]; then
+    echo "npiperelay.exe not found" >&2
+    exit 1
+fi
+
+mkdir -p "$HOME/.ssh"
+rm -f "$SOCK"
+
+exec /usr/bin/socat \
+    "UNIX-LISTEN:${SOCK},fork,umask=077" \
+    EXEC:"${NPIPERELAY} -ei -s //./pipe/openssh-ssh-agent",nofork

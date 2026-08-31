@@ -1,0 +1,13 @@
+[Unit]
+Description=Bitwarden SSH Agent bridge for WSL
+After=default.target
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/rm -f %h/.ssh/agent.sock
+ExecStart=%h/.local/bin/bitwarden-ssh-relay
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
