@@ -1,5 +1,5 @@
 # Things that aren't config files but are part of the setup.
-# Fedora packages everything else - see run_once_before_00-install-packages.sh
+# Fedora packages everything else - see the dnf line in README.md
 
 # Nerd font. The only binary download: Fedora doesn't package nerd fonts,
 # and both the nvim config (have_nerd_font) and every glyph in the
