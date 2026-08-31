@@ -10,7 +10,7 @@ config resolves zsh's path when it is applied, so zsh must already exist.
     sudo dnf install -y \
         zsh tmux neovim git \
         fzf fd-find ripgrep bat git-delta eza \
-        xclip nodejs uv chezmoi
+        xclip nodejs uv chezmoi oh-my-posh
 
 **2. Apply the dotfiles.**
 
