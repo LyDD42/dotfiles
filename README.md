@@ -10,7 +10,7 @@ config resolves zsh's path when it is applied, so zsh must already exist.
     sudo dnf install -y \
         zsh tmux neovim git gcc \
         fzf fd-find ripgrep bat git-delta eza \
-        xclip nodejs uv chezmoi oh-my-posh
+        xclip nodejs uv chezmoi oh-my-posh socat
 
 **2. Apply the dotfiles.**
 
@@ -20,9 +20,13 @@ That clones this repo to `~/.local/share/chezmoi`, writes the config files,
 downloads the Hack Nerd Font and the three zsh plugins, and installs `ruff`,
 `pyright` and `ansible` via `uv`.
 
-**3. Two things chezmoi can't do for you.**
+**3. Three things chezmoi can't do for you.**
 
     chsh -s "$(command -v zsh)"
+
+On WSL, turn on the Bitwarden SSH bridge, then open a new shell:
+
+    systemctl --user enable --now bitwarden-ssh-agent.service
 
 Then set the terminal font to **Hack Nerd Font Mono** - without it the prompt
 renders as boxes.
