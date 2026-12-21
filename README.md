@@ -7,6 +7,7 @@ Managed with [chezmoi](https://chezmoi.io).
 In Bitwarden desktop, turn on the SSH agent in settings. The Windows service
 "OpenSSH Authentication Agent" must be disabled. Then, in PowerShell:
 
+    wsl --update    # 3.0.1 or later, older versions can break SSH
     winget install albertony.npiperelay
 
 Use the Windows Terminal app, not the old PowerShell window: the prompt breaks there.
