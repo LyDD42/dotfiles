@@ -8,8 +8,8 @@ In Bitwarden desktop, turn on the SSH agent in settings. The Windows service
 "OpenSSH Authentication Agent" must be disabled. Then, in PowerShell:
 
     winget install albertony.npiperelay
-    winget install JanDeDobbeleer.OhMyPosh
-    oh-my-posh font install hack    # in a new window
+
+Use the Windows Terminal app, not the old PowerShell window: the prompt breaks there.
 
 The Windows user name is hard-coded in `bitwarden-ssh-relay`.
 
@@ -45,7 +45,7 @@ Then restart WSL from PowerShell, or Windows programs may not run and SSH fails:
 
 Back in WSL, `ssh-add -l` should list the Bitwarden keys.
 
-Then set the terminal font to **Hack Nerd Font Mono** - without it the prompt
+On a Linux desktop, set the terminal font to **Hack Nerd Font Mono** - without it the prompt
 renders as boxes.
 
 ## What's managed
