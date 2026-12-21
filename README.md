@@ -2,6 +2,17 @@
 
 Managed with [chezmoi](https://chezmoi.io).
 
+## New Windows PC (once, before any WSL host)
+
+In Bitwarden desktop, turn on the SSH agent in settings. The Windows service
+"OpenSSH Authentication Agent" must be disabled. Then, in PowerShell:
+
+    winget install albertony.npiperelay
+    winget install JanDeDobbeleer.OhMyPosh
+    oh-my-posh font install hack    # in a new window
+
+The Windows user name is hard-coded in `bitwarden-ssh-relay`.
+
 ## New host
 
 **1. Install packages first.** This has to happen before step 2: the tmux
@@ -22,11 +33,17 @@ downloads the Hack Nerd Font and the three zsh plugins, and installs `ruff`,
 
 **3. Three things chezmoi can't do for you.**
 
-    chsh -s "$(command -v zsh)"
+    sudo usermod -s "$(command -v zsh)" "$USER"
 
-On WSL, turn on the Bitwarden SSH bridge, then open a new shell:
+On WSL, turn on the Bitwarden SSH bridge:
 
     systemctl --user enable --now bitwarden-ssh-agent.service
+
+Then restart WSL from PowerShell, or Windows programs may not run and SSH fails:
+
+    wsl --shutdown
+
+Back in WSL, `ssh-add -l` should list the Bitwarden keys.
 
 Then set the terminal font to **Hack Nerd Font Mono** - without it the prompt
 renders as boxes.

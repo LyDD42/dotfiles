@@ -7,7 +7,7 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 # pycharm, if installed
 [ -d "$HOME/opt/pycharm/bin" ] && export PATH="$HOME/opt/pycharm/bin:$PATH"
 
-export HOST=$(hostname)
+export HOST=$(uname -n)
 export EDITOR=nvim
 
 # FZF
